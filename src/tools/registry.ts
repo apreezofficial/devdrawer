@@ -19,6 +19,7 @@ export interface ToolMeta {
   keywords: string[];
   /** "soon" tools are listed so contributors can pick them up. */
   status: "ready" | "soon";
+  externalUrl?: string;
 }
 
 const t = (
@@ -85,9 +86,11 @@ export const tools: ToolMeta[] = [
   t("image-compressor", "Image Compressor", "Image", "Shrink JPG / PNG / WebP in the browser.", ["compress", "optimize", "resize"]),
   t("image-cropper", "Image Cropper", "Image", "Crop images by dragging a selection.", ["crop", "cut"]),
   t("image-converter", "Image Format Converter", "Image", "Convert between PNG, JPG and WebP.", ["png", "jpg", "webp"]),
+  { ...t("background-remover", "Background Remover", "Image", "Remove image backgrounds with bgremoved. Opens an external tool.", ["cutout", "transparent", "remove background"]), externalUrl: "https://bgremoved.apcodesphere.xyz" },
   t("favicon", "Favicon Generator", "Image", "All favicon sizes from one image.", ["icon"]),
 
   // Video & Audio
+  { ...t("noise-remover", "Audio & Video Noise Remover", "Video & Audio", "Clean background noise from audio and video with iLoveClean. Opens an external tool.", ["audio", "noise", "denoise", "clean"]), externalUrl: "https://iloveclean.pxxl.pro/" },
   t("video-trimmer", "Video Trimmer", "Video & Audio", "Trim video clips in the browser.", ["cut", "clip"]),
   t("video-to-gif", "Video to GIF", "Video & Audio", "Convert short clips to GIFs.", ["gif"]),
 
@@ -97,6 +100,8 @@ export const tools: ToolMeta[] = [
   t("timezone", "Time Zone Converter", "Time & Date", "Convert times across time zones.", ["tz"]),
 
   // Web & Network
+  t("favicon-checker", "Favicon Checker", "Web & Network", "Check website favicons, icon declarations and previews.", ["favicon", "icon", "checker", "audit"]),
+  t("og-image-checker", "OG Image Checker", "Web & Network", "Preview Open Graph images and find missing social sharing tags.", ["og", "open graph", "social", "preview", "checker"]),
   t("http-status", "HTTP Status Codes", "Web & Network", "Look up every HTTP status code.", ["404", "500", "response"]),
   t("user-agent", "User Agent Parser", "Web & Network", "See browser, OS and device from a UA string.", ["ua", "browser"]),
   t("chmod", "Chmod Calculator", "Web & Network", "Unix permissions as numbers and symbols.", ["permissions", "linux"]),

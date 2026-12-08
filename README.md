@@ -1,12 +1,12 @@
 # devdrawer
 
-**Every tool a developer ends up Googling, in one place.** Hashes, UUIDs, colors, fake data, regex, image tools and more. Free, open source, and 100% in your browser: nothing you paste ever leaves your device.
+**Every tool a developer ends up Googling, in one place.** Hashes, UUIDs, colors, fake data, regex, image tools and more. Open source, with local browser tools, public website checks, and clearly labeled external utilities.
 
 ## Highlights
 - **Smart paste**: paste anything (JWT, hex color, timestamp, JSON, base64, URL…) and it picks the right tool.
 - **⌘K / Ctrl+K command palette**: jump to any tool from anywhere.
 - **Offline & private**: static Next.js export, no backend, no tracking.
-- **54 tools**, and adding a new one takes a single file.
+- **58 tools**, and adding a new one takes a single file.
 
 ## Tools
 | Category | Tools |
@@ -49,3 +49,9 @@ Adding a tool takes about 5 minutes. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 MIT
+
+## Website checks and external utilities
+
+Favicon Checker and OG Image Checker fetch a public HTTPS page through `/api/metadata-check`, inspect its HTML metadata, and preview the declared images. Checks also accept pasted HTML for websites that block automated requests. URL checks allow public addresses only, validate every redirect, and limit response size and duration.
+
+Background Remover opens https://bgremoved.apcodesphere.xyz and Audio & Video Noise Remover opens https://iloveclean.pxxl.pro/. Their cards are labeled External; the local tool URLs redirect to those services. Files selected on those sites follow each site's processing behavior.

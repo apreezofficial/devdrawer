@@ -11,6 +11,8 @@ import { rememberTool } from "@/components/CommandPalette";
 const Loading = () => <p className="field-hint">Loading tool…</p>;
 
 const impls: Record<string, ComponentType> = {
+  "favicon-checker": dynamic(() => import("./impl/favicon-checker"), { ssr: false, loading: Loading }),
+  "og-image-checker": dynamic(() => import("./impl/og-image-checker"), { ssr: false, loading: Loading }),
   "word-counter": dynamic(() => import("./impl/word-counter"), { ssr: false, loading: Loading }),
   "case-converter": dynamic(() => import("./impl/case-converter"), { ssr: false, loading: Loading }),
   "text-diff": dynamic(() => import("./impl/text-diff"), { ssr: false, loading: Loading }),

@@ -14,7 +14,7 @@ export function SiteFooter() {
         <div className="slab-cta">
           <span className="slab-eyebrow">Open source · MIT · {tools.length} tools</span>
           <h2>Missing a tool?<br />Ship it in five minutes.</h2>
-          <p>One file, one registry line, and your tool reaches every developer who lands here. Nothing ever leaves the browser.</p>
+          <p>One file, one registry line, and your tool reaches every developer who lands here. Build something useful for developers everywhere.</p>
           <div className="cta-row">
             <a className="btn btn-lg slab-btn" href={`${GITHUB_URL}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer">Contribute a tool</a>
             <a className="btn btn-lg btn-ghost slab-ghost" href={GITHUB_URL} target="_blank" rel="noreferrer">★ Star on GitHub</a>

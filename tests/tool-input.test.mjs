@@ -9,12 +9,12 @@ import { examples } from './tool-cases.mjs';
 
 
 test('every ready tool has a contract and editable tools have a regression example', () => {
-  assert.deepEqual(Object.keys(TOOL_INPUTS).sort(), tools.filter(t=>t.status==='ready').map(t=>t.slug).sort());
+  assert.deepEqual(Object.keys(TOOL_INPUTS).sort(), tools.filter(t=>t.status==='ready' && !t.externalUrl).map(t=>t.slug).sort());
   for (const [slug, contract] of Object.entries(TOOL_INPUTS)) {
     if (!Object.keys(contract.fields).length) { assert.ok(contract.upload); continue; }
     assert.ok(examples[slug], slug);
     const source = readFileSync(new URL(`../src/tools/impl/${slug}.tsx`,import.meta.url),'utf8');
-    assert.ok(source.includes(`useToolInput("${slug}"`), `${slug} must handle incoming settings`);
+    assert.ok(source.includes(`useToolInput("${slug}"`) || (["favicon-checker", "og-image-checker"].includes(slug) && source.includes("MetadataChecker")), `${slug} must handle incoming settings`);
   }
 });
 for (const [slug, settings] of Object.entries(examples)) {

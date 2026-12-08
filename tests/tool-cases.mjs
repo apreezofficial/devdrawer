@@ -1,4 +1,5 @@
 export const examples = {
+  "favicon-checker": {url:"https://example.com"}, "og-image-checker": {url:"https://example.com"},
   'aspect-ratio': {w:1920,h:1080,newW:640}, 'word-counter': {text:'hello world'},
   'case-converter': {text:'hello world'}, 'text-diff': {a:'old',b:'new'},
   'lorem-ipsum': {count:5,unit:'sentences'}, slugify: {text:'Hello World',sep:'_'},

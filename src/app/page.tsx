@@ -11,7 +11,7 @@ export default function Page() {
       "@type": "ItemList",
       name: "Developer tools",
       numberOfItems: ready.length,
-      itemListElement: ready.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: `${SITE_URL}/tools/${t.slug}` })),
+      itemListElement: ready.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: t.externalUrl ?? `${SITE_URL}/tools/${t.slug}` })),
     },
   ];
   return (

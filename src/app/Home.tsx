@@ -66,7 +66,7 @@ export function Home() {
       <section className="hero">
         <div className="eyebrow"><span className="eyebrow-dot" />{ready} tools live{tools.length > ready ? ` · ${tools.length - ready} in the works` : " · all free"}</div>
         <h1>Every tool a developer<br /><span className="dim">ends up Googling.</span></h1>
-        <p className="lead">Hashes, UUIDs, colors, fake data, regex, images and more. Open source, and everything runs in your browser.</p>
+        <p className="lead">Hashes, UUIDs, colors, fake data, regex, images and more. Open source, with browser tools, website checks and linked utilities.</p>
 
         <div className="fan" onMouseLeave={() => setHover(null)}>
           {FAN.map((c, i) => {
@@ -164,13 +164,14 @@ function Card({ t }: { t: ToolMeta }) {
         <p>{t.description}</p>
         <div className="card-meta">
           <span className="mini">{"{}"}</span>
-          <span>{t.status === "ready" ? "Free" : "Help wanted"}</span>
+          <span>{t.externalUrl ? "External ↗" : t.status === "ready" ? "Free" : "Help wanted"}</span>
           <span className="dot" />
           <span>{t.category}</span>
         </div>
       </div>
     </>
   );
+  if (t.externalUrl) return <a href={t.externalUrl} className="card">{inner}</a>;
   return t.status === "ready" ? (
     <Link href={`/tools/${t.slug}`} className="card">{inner}</Link>
   ) : (

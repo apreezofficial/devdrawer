@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { SITE_NAME, SITE_URL } from "@/config";
 import { ToolView } from "@/tools/loader";
 import { categoryId, getTool, tools } from "@/tools/registry";
@@ -14,7 +14,7 @@ export const dynamicParams = false;
 type Props = { params: Promise<{ slug: string }> };
 
 const describe = (name: string, description: string) =>
-  `${description} Free online ${name.toLowerCase()}: no sign-up, no uploads, runs 100% in your browser.`;
+  `${description} Free online ${name.toLowerCase()}: no sign-up or installation required.`;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tool = getTool((await params).slug);
@@ -35,8 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ToolPage({ params }: Props) {
   const tool = getTool((await params).slug);
   if (!tool || tool.status !== "ready") notFound();
+  if (tool.externalUrl) redirect(tool.externalUrl);
 
-  const related = tools.filter((t) => t.category === tool.category && t.slug !== tool.slug && t.status === "ready").slice(0, 6);
+  const related = tools.filter((t) => t.category === tool.category && t.slug !== tool.slug && t.status === "ready" && !t.externalUrl).slice(0, 6);
   const url = `${SITE_URL}/tools/${tool.slug}`;
   const jsonLd = [
     {
@@ -80,8 +81,7 @@ export default async function ToolPage({ params }: Props) {
           <h2>About the {tool.name}</h2>
           <p>
             {tool.description} It&apos;s part of {SITE_NAME}, a free collection of {tools.filter((t) => t.status === "ready").length} developer
-            tools. Everything runs locally in your browser, so what you paste or upload never leaves your device. There&apos;s nothing to
-            install and no account to create.
+            tools. {tool.slug.endsWith("-checker") ? "Website checks fetch public HTML through devdrawer and load previews from the source website." : "This tool processes your input locally in your browser."} There&apos;s nothing to install and no account to create.
           </p>
           {tool.keywords.length > 0 && (
             <p className="tool-tags">

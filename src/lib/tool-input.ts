@@ -31,6 +31,8 @@ const units: Record<string, string[]> = {
 export const FAKE_DATA_FIELDS = ["id", "firstName", "lastName", "fullName", "email", "username", "phone", "avatar", "jobTitle", "company", "street", "city", "country", "zip", "latitude", "longitude", "birthdate", "createdAt", "url", "ipv4", "color", "product", "price", "creditCardTest", "iban", "sentence", "paragraph", "boolean", "number"] as const;
 
 export const TOOL_INPUTS: Record<string, Contract> = {
+  "favicon-checker": { fields: { url: text } },
+  "og-image-checker": { fields: { url: text } },
   "aspect-ratio": { fields: { w: number(1, 100000, true), h: number(1, 100000, true), newW: number(1, 100000, true), newH: number(1, 100000, true) } },
   "word-counter": { raw: "text", fields: { text } },
   "case-converter": { raw: "text", fields: { text } },

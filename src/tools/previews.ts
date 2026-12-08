@@ -1,5 +1,9 @@
 /** Tiny sample shown on each tool card's preview area. */
 export const previews: Record<string, string> = {
+  "favicon-checker": "icon.svg ✓",
+  "og-image-checker": "1200 × 630",
+  "background-remover": "Background → transparent",
+  "noise-remover": "Noise → clear audio",
   "word-counter": "1,284 words",
   "case-converter": "camelCase",
   "text-diff": "+ added\n− removed",

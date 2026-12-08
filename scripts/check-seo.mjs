@@ -5,7 +5,7 @@ import { SITE_URL } from '../src/config.ts';
 // Run after starting a production build: npm run check:seo -- http://localhost:3107
 const origin = new URL(process.argv[2] || 'http://localhost:3107');
 const token = '6oOtFBAfrY_VNePuX9khruR2TSwXjHBwuLeEMPBLvW8';
-const pages = ['/', ...tools.filter(t => t.status === 'ready').map(t => `/tools/${t.slug}`)];
+const pages = ['/', ...tools.filter(t => t.status === 'ready' && !t.externalUrl).map(t => `/tools/${t.slug}`)];
 const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b([^>]*)>`, 'gi'))].map(match =>
   Object.fromEntries([...match[1].matchAll(/([\w:-]+)=(?:"([^"]*)"|'([^']*)')/g)].map(a => [a[1].toLowerCase(), a[2] ?? a[3]])),
 );
