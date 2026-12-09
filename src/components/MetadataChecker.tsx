@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ErrorText, Field, Row } from "@/components/ui";
 import { useToolInput } from "@/components/useToolInput";
@@ -10,7 +11,7 @@ const imageUrl = (value: string, base: string) => {
 };
 
 export function MetadataChecker({ kind }: { kind: "favicon" | "og" }) {
-  const [url, setUrl] = useState("https://www.devdrawer.xyz");
+  const [url, setUrl] = useState("");
   const [html, setHtml] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -60,7 +61,9 @@ export function MetadataChecker({ kind }: { kind: "favicon" | "og" }) {
   const run = async (pasted = false) => {
     setError(""); setResult(null); setBusy(true);
     try {
-      const target = new URL(url.startsWith("http") ? url : `https://${url}`);
+      const value = url.trim();
+      if (!value) throw new Error("Enter your website URL first.");
+      const target = new URL(value.startsWith("http") ? value : `https://${value}`);
       if (target.protocol !== "https:") throw new Error("Enter a public HTTPS website URL.");
       if (pasted) { if (!html.trim()) throw new Error("Paste the page HTML first."); parse(html, target.href); }
       else {
@@ -74,12 +77,14 @@ export function MetadataChecker({ kind }: { kind: "favicon" | "og" }) {
   };
 
   return <>
+    <div className="field"><h2 style={{ margin: 0 }}>{kind === "favicon" ? "Check your website’s favicon" : "Check your website’s OG image"}</h2><p className="field-hint">{kind === "favicon" ? "Enter your URL to find its favicons, preview the icons, check their dimensions and spot missing declarations." : "Enter your URL to preview its social image and find missing Open Graph tags."}</p></div>
     <form onSubmit={e => { e.preventDefault(); void run(); }}>
-      <Row><Field label="Website URL"><input type="url" value={url} onChange={e => setUrl(e.target.value)} required /></Field><button className="btn" disabled={busy}>{busy ? "Checking…" : "Check website"}</button></Row>
+      <Row><Field label="Website URL"><input type="text" inputMode="url" autoComplete="url" placeholder="example.com or https://example.com" value={url} onChange={e => setUrl(e.target.value)} required /></Field><button className="btn" disabled={busy}>{busy ? "Checking…" : kind === "favicon" ? "Check favicon" : "Check OG image"}</button></Row>
     </form>
     <p className="field-hint">This check fetches the public page through devdrawer. Previews load images from the website. Pages that block automated requests can be checked by pasting their HTML.</p>
     <details><summary>Check pasted HTML instead</summary><Field label="Page HTML"><textarea rows={6} value={html} onChange={e => setHtml(e.target.value)} /></Field><button className="btn btn-ghost" disabled={busy || !html.trim()} onClick={() => void run(true)}>Check HTML</button></details>
     <ErrorText>{error}</ErrorText>
+    {kind === "favicon" && <p className="field-hint">Need to create icons instead? <Link href="/tools/favicon" style={{textDecoration:"underline"}}>Open Favicon Generator ↗</Link></p>}
     {result && <section aria-label="Check results">
       <h2>{result.title || "Check results"}</h2><p>{result.description}</p>
       <p className="field-hint">Checked {result.url}. This reads HTML metadata; it does not execute JavaScript or refresh social-network caches.</p>

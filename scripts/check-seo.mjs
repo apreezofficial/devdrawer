@@ -5,7 +5,7 @@ import { SITE_URL } from '../src/config.ts';
 // Run after starting a production build: npm run check:seo -- http://localhost:3107
 const origin = new URL(process.argv[2] || 'http://localhost:3107');
 const token = '6oOtFBAfrY_VNePuX9khruR2TSwXjHBwuLeEMPBLvW8';
-const pages = ['/', ...tools.filter(t => t.status === 'ready' && !t.externalUrl).map(t => `/tools/${t.slug}`)];
+const pages = ['/', '/this-week', ...tools.filter(t => t.status === 'ready' && !t.externalUrl).map(t => `/tools/${t.slug}`)];
 const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b([^>]*)>`, 'gi'))].map(match =>
   Object.fromEntries([...match[1].matchAll(/([\w:-]+)=(?:"([^"]*)"|'([^']*)')/g)].map(a => [a[1].toLowerCase(), a[2] ?? a[3]])),
 );
@@ -41,7 +41,7 @@ for (const path of pages) {
   assert.ok(!meta.some(tag => /^(robots|googlebot)$/.test(tag.name || '') && /noindex|nofollow/i.test(tag.content)), `Metadata blocks indexing: ${path}`);
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `Expected one H1: ${path}`);
   const data = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].flatMap(m => JSON.parse(m[1]));
-  assert.ok(data.some(item => item['@type'] === (path === '/' ? 'WebSite' : 'WebApplication')), `Missing structured data: ${path}`);
+  assert.ok(data.some(item => item['@type'] === (path === '/' ? 'WebSite' : path === '/this-week' ? 'CollectionPage' : 'WebApplication')), `Missing structured data: ${path}`);
 }
 const linked = new Set(tags(homepage, 'a').map(tag => tag.href));
 for (const path of pages.slice(1)) assert.ok(linked.has(path) || linked.has(new URL(path, SITE_URL).href), `Tool has no server-rendered homepage link: ${path}`);

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AUTHOR_SITE_URL, AUTHOR_X_URL, GITHUB_URL, SITE_NAME } from "@/config";
 import { tools } from "@/tools/registry";
 import { GlyphWordmark } from "./GlyphWordmark";
@@ -16,6 +17,7 @@ export function SiteFooter() {
           <h2>Missing a tool?<br />Ship it in five minutes.</h2>
           <p>One file, one registry line, and your tool reaches every developer who lands here. Build something useful for developers everywhere.</p>
           <div className="cta-row">
+            <Link className="btn btn-lg slab-btn" href="/this-week">This week’s updates ↗</Link>
             <a className="btn btn-lg slab-btn" href={`${GITHUB_URL}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer">Contribute a tool</a>
             <a className="btn btn-lg btn-ghost slab-ghost" href={GITHUB_URL} target="_blank" rel="noreferrer">★ Star on GitHub</a>
           </div>

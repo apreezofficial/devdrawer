@@ -1,0 +1,15 @@
+{
+  "weekStart": "2026-12-07",
+  "weekEnd": "2026-12-13",
+  "asOf": "2026-12-09",
+  "timeZone": "America/Los_Angeles",
+  "commits": [
+    {
+      "hash": "8bfd8143e6a12d77999bc9171e69bfa298a307e3",
+      "date": "2026-12-08T10:29:14-08:00",
+      "title": "Add favicon and OG checks with external background and noise removal tools",
+      "body": "",
+      "filesChanged": 21
+    }
+  ]
+}

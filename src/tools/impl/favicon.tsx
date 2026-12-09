@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useToolInput } from "@/components/useToolInput";
 import { useEffect, useState } from "react";
 import { Field, FileDrop, Output, Row } from "@/components/ui";
@@ -91,6 +92,7 @@ export default function FaviconTool() {
 
   return (
     <>
+      <p className="field-hint">Already have a website? <Link href="/tools/favicon-checker" style={{textDecoration:"underline"}}>Enter its URL in Favicon Checker ↗</Link></p>
       <FileDrop accept="image/*" onFile={setFile} label="Choose a square logo (SVG or large PNG works best)" />
       {file && (
         <>
