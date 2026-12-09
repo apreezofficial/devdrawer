@@ -5,6 +5,13 @@
   "timeZone": "America/Los_Angeles",
   "commits": [
     {
+      "hash": "78f70164246e573c084e79b315b92eed97190064",
+      "date": "2026-12-09T02:54:18-08:00",
+      "title": "Refresh weekly snapshot with the latest shipped changes",
+      "body": "",
+      "filesChanged": 1
+    },
+    {
       "hash": "f50fcf0d9a815c14c391193ac0139fe35b5d5cd4",
       "date": "2026-12-09T02:54:17-08:00",
       "title": "Add this-week commit updates and clarify URL-based favicon checking",

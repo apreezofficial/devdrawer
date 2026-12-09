@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 
-const RESULTS_URL = "https://www.mlh.com/events/hacktoberfest-hack-day-ikole-ekiti-x-google-developers-group-on-campus-fuoye/submissions";
+import { AnnouncementBanner } from "./AnnouncementBanner";
 const SEEN_KEY = "devdrawer:first-place-celebration:v1";
 
 export function WinnerCelebration() {
@@ -24,12 +24,7 @@ export function WinnerCelebration() {
 
   return (
     <>
-      <a className="winner-banner" href={RESULTS_URL} target="_blank" rel="noopener noreferrer" aria-label="devdrawer won first place at Hacktoberfest Hack Day. View the submissions.">
-        <span className="winner-flag" aria-hidden="true">⚑</span>
-        <strong>devdrawer won 1st place!</strong>
-        <span className="winner-event">Hacktoberfest Hack Day</span>
-        <span className="winner-link">See the win <span aria-hidden="true">↗</span></span>
-      </a>
+      <AnnouncementBanner />
       {celebrate && (
         <div className="winner-celebration" aria-hidden="true">
           <div className="winner-toast"><span>🏆</span><strong>A little win. A big thank you.</strong><span>1st place · Hacktoberfest Hack Day</span></div>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { GithubStars } from "./GithubStars";
 import { GITHUB_URL } from "@/config";
 import { categories, categoryIcons, categoryId, tools } from "@/tools/registry";
 import { prefersReducedMotion } from "./canvas";
@@ -99,7 +100,6 @@ export function SiteHeader() {
               </div>
             )}
           </div>
-          <Link href="/this-week" onMouseEnter={hover}>This week</Link>
           <Link href="/api" onMouseEnter={hover}>API</Link>
           <a href={`${GITHUB_URL}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer" onMouseEnter={hover}>Contribute</a>
         </nav>
@@ -111,7 +111,7 @@ export function SiteHeader() {
           <TypedHint />
           <kbd>⌘K</kbd>
         </button>
-        <a className="btn nav-gh" href={GITHUB_URL} target="_blank" rel="noreferrer"><GithubIcon /><span className="lbl">Star</span></a>
+        <GithubStars icon={<GithubIcon />} />
       </div>
     </header>
   );
