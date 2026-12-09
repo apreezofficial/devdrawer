@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FaviconPreview, SocialImagePreview } from "./FaviconPreview";
 import { useState } from "react";
 import { ErrorText, Field, Row } from "@/components/ui";
 import { useToolInput } from "@/components/useToolInput";
@@ -88,18 +89,16 @@ export function MetadataChecker({ kind }: { kind: "favicon" | "og" }) {
     {result && <section aria-label="Check results">
       <h2>{result.title || "Check results"}</h2><p>{result.description}</p>
       <p className="field-hint">Checked {result.url}. This reads HTML metadata; it does not execute JavaScript or refresh social-network caches.</p>
-      <h3>{result.issues.length ? "Issues to fix" : "Metadata checks passed"}</h3>
-      {result.issues.length > 0 && <ul>{result.issues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
-      {result.images.map((img, i) => <div className="field" key={img.url}>
-        <span className="field-label">{img.label}{img.sizes ? ` · ${img.sizes}` : ""}</span>
-        <img src={img.url} alt={kind === "favicon" ? "Website icon preview" : "Social sharing image preview"} referrerPolicy="no-referrer" style={{ maxWidth: "100%", maxHeight: kind === "favicon" ? 96 : 360, objectFit: "contain", alignSelf: "flex-start" }} onLoad={e => {
-          const img = e.currentTarget;
-          img.nextElementSibling!.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
-        }} onError={e => { e.currentTarget.nextElementSibling!.textContent = "Image could not be loaded. Check the URL and access permissions."; }} />
-        <span className="field-hint" role="status">Loading preview…</span>
-        <a href={img.url} target="_blank" rel="noopener noreferrer" style={{ overflowWrap: "anywhere" }}>{img.url} ↗</a>
-        {i === 0 && kind === "og" && <p className="field-hint">A common social-card size is 1200 × 630 px.</p>}
-      </div>)}
+      <div className="metadata-previews">
+        {result.images.map(img => kind === "favicon"
+          ? <FaviconPreview key={img.url} icon={img} title={result.title} pageUrl={result.url} />
+          : <SocialImagePreview key={img.url} image={img} />)}
+      </div>
+      {kind === "og" && result.images.length > 0 && <p className="field-hint">A common social-card size is 1200 × 630 px.</p>}
+      <div className={`metadata-issues ${result.issues.length ? "has-issues" : ""}`}>
+        <h3>{result.issues.length ? `${result.issues.length} ${result.issues.length === 1 ? "suggestion" : "suggestions"} to improve your ${kind === "favicon" ? "icons" : "sharing preview"}` : "Metadata checks passed"}</h3>
+        {result.issues.length > 0 && <ul>{result.issues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
+      </div>
       <button className="btn btn-ghost" onClick={() => setInspected(!inspected)}>{inspected ? "Hide" : "Show"} example markup</button>
       {inspected && <pre style={{ overflowX: "auto" }}>{kind === "favicon" ? '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" href="/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">' : '<meta property="og:title" content="Your page title">\n<meta property="og:description" content="Your description">\n<meta property="og:type" content="website">\n<meta property="og:url" content="https://example.com/">\n<meta property="og:image" content="https://example.com/og.png">\n<meta property="og:image:alt" content="Describe the image">\n<meta name="twitter:card" content="summary_large_image">'}</pre>}
     </section>}

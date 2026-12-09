@@ -40,7 +40,7 @@ export function AnnouncementBanner() {
       return () => clearTimeout(reset);
     }
     if (paused || interacting || hidden) return;
-    const timer = window.setTimeout(() => setIndex(current => current + 1), 6000);
+    const timer = window.setTimeout(() => setIndex(current => current + 1), 3000);
     return () => clearTimeout(timer);
   }, [index, paused, interacting, hidden]);
   useEffect(() => {

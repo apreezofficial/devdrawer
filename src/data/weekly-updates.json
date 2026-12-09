@@ -5,6 +5,13 @@
   "timeZone": "America/Los_Angeles",
   "commits": [
     {
+      "hash": "208041c4aa3ba25b3d97f19d0ff0ca11ed371184",
+      "date": "2026-12-09T03:08:55-08:00",
+      "title": "Rotate project announcements and show GitHub star count in navbar",
+      "body": "",
+      "filesChanged": 7
+    },
+    {
       "hash": "78f70164246e573c084e79b315b92eed97190064",
       "date": "2026-12-09T02:54:18-08:00",
       "title": "Refresh weekly snapshot with the latest shipped changes",
